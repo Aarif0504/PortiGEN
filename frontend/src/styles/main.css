@@ -1,0 +1,202 @@
+/* ================= GLOBAL ================= */
+body {
+  margin: 0;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  background-color: #f5f7fa;
+}
+
+/* ================= PAGE BACKGROUND ================= */
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+
+/* ================= FORM CARD (FIRST PAGE) ================= */
+.form-card {
+  width: 420px;
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+/* FORM BRAND */
+.form-card .brand {
+  font-size: 42px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4, #9333ea);
+  background-size: 200% 200%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gradientMove 4s ease infinite;
+  margin-bottom: 8px;
+}
+
+/* FORM TAGLINE */
+.form-card .tagline {
+  font-size: 16px;
+  color: #6b7280;
+  margin-bottom: 30px;
+}
+
+/* FORM INPUTS */
+.form-card input,
+.form-card textarea,
+.form-card select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-card input:focus,
+.form-card textarea:focus,
+.form-card select:focus {
+  border-color: #6366f1;
+}
+
+/* FORM BUTTON */
+.form-card button {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  color: white;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(79, 70, 229, 0.4);
+}
+
+/* ================= PORTFOLIO CONTAINER ================= */
+.portfolio {
+  padding: 40px;
+  border-radius: 16px;
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+/* ================= HERO / BRAND ================= */
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* PORTFOLIO BRAND */
+.portfolio .brand {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4, #9333ea);
+  background-size: 200% 200%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gradientMove 4s ease infinite;
+  margin-bottom: 8px;
+}
+
+/* TAGLINE */
+.portfolio .tagline {
+  font-size: 18px;
+  color: #6b7280;
+}
+
+/* BRAND ANIMATION */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= CONTENT SECTIONS ================= */
+.section {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.section li {
+  margin: 10px auto;
+  max-width: 320px;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= LIGHT TEMPLATE (UPGRADED) ================= */
+.template1 {
+  background: linear-gradient(180deg, #ffffff, #f1f5ff);
+  color: #111827;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.template1 .hero::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  margin: 20px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+}
+
+.template1 h2,
+.template1 h3 {
+  color: #1f2937;
+}
+
+.template1 .section li {
+  background: linear-gradient(180deg, #ffffff, #f9fafb);
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  color: #111827;
+}
+
+/* ================= DARK TEMPLATE (UNCHANGED – PERFECT) ================= */
+.template2 {
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: #e5e7eb;
+}
+
+.template2 .tagline {
+  color: #cbd5f5;
+}
+
+.template2 .section li {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+}
+
+/* ================= PDF MODE (IMPORTANT) ================= */
+.pdf-mode .brand {
+  background: none !important;
+  color: #38bdf8 !important;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
