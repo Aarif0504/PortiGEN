@@ -23,7 +23,7 @@ export default function PortfolioForm() {
     };
 
     const res = await axios.post(
-      "http://localhost:5000/api/portfolio",
+      "https://portigen-1.onrender.com/api/portfolio",
       payload
     );
 
