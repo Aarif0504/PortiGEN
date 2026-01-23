@@ -6,18 +6,25 @@ import html2pdf from "html2pdf.js";
 function PortfolioPage() {
   const { id } = useParams();
   const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/api/portfolio/${id}`)
-      .then((res) => setData(res.data))
-      .catch(() => alert("Portfolio not found"));
+      .get(`https://portigen-1.onrender.com/api/portfolio/${id}`)
+      .then((res) => {
+        setData(res.data);
+        setLoading(false);
+      })
+      .catch(() => {
+        alert("Portfolio not found");
+        setLoading(false);
+      });
   }, [id]);
 
   const downloadPDF = () => {
     const element = document.getElementById("portfolio-content");
 
-    // 👉 Enable PDF mode (fix gradient text issue)
+    // Fix gradient text issue in PDF
     element.classList.add("pdf-mode");
 
     html2pdf()
@@ -30,16 +37,21 @@ function PortfolioPage() {
       })
       .save()
       .then(() => {
-        // 👉 Disable PDF mode after download
         element.classList.remove("pdf-mode");
       });
   };
 
-  if (!data) return <p>Loading portfolio...</p>;
+  if (loading) {
+    return <p style={{ textAlign: "center" }}>Loading portfolio...</p>;
+  }
+
+  if (!data) {
+    return <p style={{ textAlign: "center" }}>Portfolio not found</p>;
+  }
 
   return (
     <>
-      {/* DOWNLOAD BUTTON (NOT INCLUDED IN PDF) */}
+      {/* DOWNLOAD BUTTON (NOT IN PDF) */}
       <div style={{ textAlign: "center", marginBottom: 20 }}>
         <button
           onClick={downloadPDF}

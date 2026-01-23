@@ -2,6 +2,9 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+// ✅ Backend API URL (Render)
+const API_BASE_URL = "https://portigen-1.onrender.com";
+
 export default function PortfolioForm() {
   const navigate = useNavigate();
 
@@ -22,12 +25,17 @@ export default function PortfolioForm() {
       template,
     };
 
-    const res = await axios.post(
-      "https://portigen-1.onrender.com/api/portfolio",
-      payload
-    );
+    try {
+      const res = await axios.post(
+        `${API_BASE_URL}/api/portfolio`,
+        payload
+      );
 
-    navigate(`/portfolio/${res.data._id}`);
+      navigate(`/portfolio/${res.data._id}`);
+    } catch (error) {
+      alert("Something went wrong. Please try again.");
+      console.error(error);
+    }
   };
 
   return (
