@@ -8,18 +8,21 @@ function PortfolioPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-useEffect(() => {
-  axios
-    .get(`https://portigen-1.onrender.com/api/portfolio/${id}`)
-    .then((res) => setData(res.data))
-    .catch(() => alert("Portfolio not found"));
-}, [id]);
-
+  useEffect(() => {
+    axios
+      .get(`https://portigen-1.onrender.com/api/portfolio/${id}`)
+      .then((res) => {
+        setData(res.data);
+        setLoading(false); // ✅ IMPORTANT
+      })
+      .catch((err) => {
+        console.error(err);
+        setLoading(false); // ✅ IMPORTANT
+      });
+  }, [id]);
 
   const downloadPDF = () => {
     const element = document.getElementById("portfolio-content");
-
-    // Fix gradient text issue in PDF
     element.classList.add("pdf-mode");
 
     html2pdf()
@@ -46,7 +49,7 @@ useEffect(() => {
 
   return (
     <>
-      {/* DOWNLOAD BUTTON (NOT IN PDF) */}
+      {/* DOWNLOAD BUTTON */}
       <div style={{ textAlign: "center", marginBottom: 20 }}>
         <button
           onClick={downloadPDF}
@@ -64,22 +67,16 @@ useEffect(() => {
         </button>
       </div>
 
-      {/* PDF CONTENT */}
-      <div
-        id="portfolio-content"
-        className={`portfolio ${data.template}`}
-      >
-        {/* HERO */}
+      {/* PORTFOLIO CONTENT */}
+      <div id="portfolio-content" className={`portfolio ${data.template}`}>
         <div className="hero">
           <h1 className="brand">PortiGEN</h1>
           <p className="tagline">Generate your portfolio in seconds</p>
         </div>
 
-        {/* USER INFO */}
         <h2 style={{ textAlign: "center" }}>{data.name}</h2>
         <p style={{ textAlign: "center" }}>{data.about}</p>
 
-        {/* SKILLS */}
         <div className="section">
           <h3>Skills</h3>
           <ul>
@@ -89,7 +86,6 @@ useEffect(() => {
           </ul>
         </div>
 
-        {/* PROJECTS */}
         <div className="section">
           <h3>Projects</h3>
           <ul>
