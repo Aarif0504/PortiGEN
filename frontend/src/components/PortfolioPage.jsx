@@ -8,18 +8,13 @@ function PortfolioPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    axios
-      .get(`https://portigen-1.onrender.com/api/portfolio/${id}`)
-      .then((res) => {
-        setData(res.data);
-        setLoading(false);
-      })
-      .catch(() => {
-        alert("Portfolio not found");
-        setLoading(false);
-      });
-  }, [id]);
+useEffect(() => {
+  axios
+    .get(`https://portigen-1.onrender.com/api/portfolio/${id}`)
+    .then((res) => setData(res.data))
+    .catch(() => alert("Portfolio not found"));
+}, [id]);
+
 
   const downloadPDF = () => {
     const element = document.getElementById("portfolio-content");
